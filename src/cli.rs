@@ -16,6 +16,9 @@ pub enum Command {
     /// Stop the jedis database server
     Stop,
 
+    /// Check if the jedis server is running
+    Status,
+
     // Operation Commands
     /// Get a value from the store with the given key
     Get {
@@ -38,11 +41,11 @@ pub enum Command {
         key: String,
     },
 
-    /// Save the current database to disk
-    Save,
-
     /// List all key, value pairs in the database
-    List
+    List,
+
+    #[command(hide = true)]
+    Serve,
 }
 
 
